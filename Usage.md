@@ -92,3 +92,38 @@ Make the added UIViewController as the initial ViewController. This is very crit
 </pre>
 
 **Step 4:** now customize the ViewController according to your need. Whatever component needed to complete your requirement add into the ViewController. Take their `IBOutlet` or `IBaction` and plug their logic inside the `CusomAlert.h` and `CustomAlert.m` according to your need.
+
+**Step 5:** now it's time to instantiate the `CustomAlert` to be shown into the proper event. Use the class method `+(void)makeAnAlert:(NSString *)storyboardName` implemented in the ViewControllerAlertView (link to the viewControllerAlertView directory). Following code snippet shows the exact code.
+
+```obj-c
+    CustomAlert *customAlert = (CustomAlert*) [CustomAlert makeAnAlert:@"cAlert"];
+```
+
+Look closely, here the storyboard name is passed as the argument. It's going to return a reference to an object of ViewControllerAlertView type, which can be type cast to the `CustomAlert` reference. Thus the `CustomAlert` is properly initiated.
+
+The basic code to present the `CustomAlert` is to use the following code portion
+
+```obj-c
+    [customAlert showOn:self WithAnimation:SHOW_WITH_FADE_IN];
+```
+
+Given code portion will show up the `customAlert` on top of the current UIViewController (appledoc reference) implementation. By means of "Current UIViewController" implementation it means that it could be following things
+
+* an extended version of the UIViewController (appledoc reference)
+* an UINavigationController (appledoc reference)
+* an UITabbarController (appledoc reference)
+* an UITableviewController (appledoc reference)
+* and many more...
+
+In the animation param, a simple fade in (wiki link) animation is requested to be performed. For more details have a look inside the under the hood (link to the under the hood).
+
+To hide out similarly, there is less hassle to think of. Use the following code portion
+
+```obj-c
+    [customAlert hideWithAnimation:HIDE_WITH_FADE_OUT onComplete:nil];
+```
+
+Obviously, same as showing, there are many more things can be done in hiding also, for that take a look inside the under the hood (link to the under the hood).
+
+**NB:** These are the basics of using the ViewControllerAlertView (link to the repository directory). There are many more option out there. Have a details look in to the under the hood (link to the under the hood section) for more details.
+
